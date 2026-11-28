@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* J'ame brand tokens, taken from the logo. Use them as Tailwind classes,
+   e.g. bg-brand, text-ink, bg-cream, border-line. */
+@theme {
+  --color-brand: #d8734a;        /* logo orange: buttons, prices, active */
+  --color-brand-dark: #c9643a;   /* hover, small orange text */
+  --color-brand-tint: #fdf1ea;   /* selected backgrounds */
+  --color-ink: #2b2420;          /* logo outline: text, staff header */
+  --color-ink-soft: #6b5c52;     /* secondary text */
+  --color-muted: #8a7a6e;        /* hints, captions */
+  --color-cream: #fbf5ee;        /* page background */
+  --color-sand: #f3e4d6;         /* thumbnail and chip fills */
+  --color-line: #eadfd3;         /* hairlines */
+  --color-ok: #2f6b2a;
+  --color-ok-tint: #e6f2e4;
+  --color-warn: #7a5a12;
+  --color-warn-tint: #fff1c7;
+  --color-danger: #b5482f;
+  --color-danger-tint: #fbede8;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
