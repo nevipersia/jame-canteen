@@ -62,33 +62,44 @@ export function ConfirmSheet({
   onConfirm,
   onCancel,
   danger = false,
+  busy = false,
+  error = null,
 }: {
   title: string;
-  body: string;
+  body: ReactNode;
   confirmLabel: string;
   cancelLabel: string;
   onConfirm: () => void;
   onCancel: () => void;
   danger?: boolean;
+  busy?: boolean;
+  error?: string | null;
 }) {
   return (
-    <Sheet title={title} onClose={onCancel} role="alertdialog">
-      <p className="mt-1 text-sm text-muted">{body}</p>
+    <Sheet title={title} onClose={onCancel} role="alertdialog" busy={busy}>
+      <div className="mt-1 text-sm text-muted">{body}</div>
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-danger">
+          {error}
+        </p>
+      )}
       <div className="mt-4 flex gap-2">
         <button
           type="button"
           autoFocus
+          disabled={busy}
           onClick={onCancel}
-          className="h-11 flex-1 rounded-xl border border-line font-medium"
+          className="h-11 flex-1 rounded-xl border border-line font-medium disabled:opacity-50"
         >
           {cancelLabel}
         </button>
         <button
           type="button"
+          disabled={busy}
           onClick={onConfirm}
-          className={`h-11 flex-1 rounded-xl font-medium text-white ${danger ? "bg-danger" : "bg-brand"}`}
+          className={`h-11 flex-1 rounded-xl font-medium text-white disabled:opacity-80 ${danger ? "bg-danger" : "bg-brand"}`}
         >
-          {confirmLabel}
+          {busy ? "Saving…" : confirmLabel}
         </button>
       </div>
     </Sheet>
