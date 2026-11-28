@@ -11,8 +11,8 @@ export default function LoginPage() {
       <Image
         src="/brand/jame-logo.svg"
         alt="J'ame, since 2014"
-        width={180}
-        height={112}
+        width={176}
+        height={110}
         priority
         unoptimized
       />
