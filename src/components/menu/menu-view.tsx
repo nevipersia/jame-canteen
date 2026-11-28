@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Armchair, Plus, ShoppingBag, X } from "lucide-react";
 import { useCart, type CartTable } from "@/components/cart/cart-provider";
 import { QtyStepper } from "@/components/menu/qty-stepper";
+import { RecentOrderLink } from "@/components/order/recent-order-link";
 import { peso } from "@/lib/format";
 import type { Menu, MenuItem } from "@/lib/menu";
 
@@ -73,6 +74,8 @@ export function MenuView({ menu, table }: { menu: Menu; table: CartTable | null 
           ))}
         </nav>
       </header>
+
+      <RecentOrderLink />
 
       {!menu.isOpen && (
         <p className="mx-4 mt-3 rounded-xl bg-danger-tint px-3 py-2 text-sm text-danger">
