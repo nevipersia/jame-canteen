@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { OrderStatus } from "@/components/order/order-status";
 import { getGuestOrder } from "@/lib/orders";
+import { getCheckoutSettings } from "@/lib/settings";
 
 export const metadata: Metadata = { title: "Your order", robots: { index: false } };
 
@@ -17,7 +18,7 @@ export default function OrderPage({ params }: PageProps<"/order/[publicId]">) {
 
 async function Order({ params }: { params: PageProps<"/order/[publicId]">["params"] }) {
   const { publicId } = await params;
-  const order = await getGuestOrder(publicId);
+  const [order, settings] = await Promise.all([getGuestOrder(publicId), getCheckoutSettings()]);
   if (!order) {
     return (
       <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-16 text-center">
@@ -29,5 +30,5 @@ async function Order({ params }: { params: PageProps<"/order/[publicId]">["param
       </main>
     );
   }
-  return <OrderStatus initial={order} />;
+  return <OrderStatus initial={order} pickupMessage={settings.pickupMessage} />;
 }

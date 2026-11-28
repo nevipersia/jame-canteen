@@ -34,7 +34,7 @@ type LiveFields = Pick<
   "status" | "payment_status" | "rejection_reason" | "rejection_note" | "refund_status"
 >;
 
-export function OrderStatus({ initial }: { initial: GuestOrder }) {
+export function OrderStatus({ initial, pickupMessage }: { initial: GuestOrder; pickupMessage: string | null }) {
   const [order, setOrder] = useState(initial);
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [cancelBusy, setCancelBusy] = useState(false);
@@ -143,7 +143,7 @@ export function OrderStatus({ initial }: { initial: GuestOrder }) {
                 <p className="mt-0.5 text-sm text-white/90">
                   {order.fulfillment === "table"
                     ? "It's on its way to your table."
-                    : "Collect it at the counter. Show your order number."}
+                    : pickupMessage || "Collect it at the counter. Show your order number."}
                 </p>
               </div>
             )}
