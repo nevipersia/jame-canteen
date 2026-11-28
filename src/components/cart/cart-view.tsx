@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Armchair, ShoppingBag, X } from "lucide-react";
 import { MAX_NOTE, useCart } from "@/components/cart/cart-provider";
 import { QtyStepper } from "@/components/menu/qty-stepper";
+import { ConfirmSheet } from "@/components/ui/sheet";
 import { peso } from "@/lib/format";
 import type { Menu } from "@/lib/menu";
 
@@ -149,6 +150,7 @@ export function CartView({ menu }: { menu: Menu }) {
           body={`This removes all ${cart.count} ${cart.count === 1 ? "item" : "items"}.`}
           confirmLabel="Clear cart"
           cancelLabel="Keep items"
+          danger
           onConfirm={() => {
             cart.clear();
             setConfirmClear(false);
@@ -156,61 +158,6 @@ export function CartView({ menu }: { menu: Menu }) {
           onCancel={() => setConfirmClear(false)}
         />
       )}
-    </div>
-  );
-}
-
-function ConfirmSheet({
-  title,
-  body,
-  confirmLabel,
-  cancelLabel,
-  onConfirm,
-  onCancel,
-}: {
-  title: string;
-  body: string;
-  confirmLabel: string;
-  cancelLabel: string;
-  onConfirm: () => void;
-  onCancel: () => void;
-}) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onCancel();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onCancel]);
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50" onClick={onCancel}>
-      <div
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby="confirm-title"
-        className="w-full max-w-md rounded-t-2xl bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-line" />
-        <h2 id="confirm-title" className="font-medium">{title}</h2>
-        <p className="mt-1 text-sm text-muted">{body}</p>
-        <div className="mt-4 flex gap-2">
-          <button
-            type="button"
-            autoFocus
-            onClick={onCancel}
-            className="h-11 flex-1 rounded-xl border border-line font-medium"
-          >
-            {cancelLabel}
-          </button>
-          <button
-            type="button"
-            onClick={onConfirm}
-            className="h-11 flex-1 rounded-xl bg-danger font-medium text-white"
-          >
-            {confirmLabel}
-          </button>
-        </div>
-      </div>
     </div>
   );
 }
