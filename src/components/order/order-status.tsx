@@ -186,7 +186,7 @@ export function OrderStatus({ initial, pickupMessage }: { initial: GuestOrder; p
       )}
 
       <div className="mx-4 mt-6 flex flex-col gap-2">
-        {order.status === "new" && (
+        {order.status === "new" && order.payment_status !== "problem" && (
           <button
             type="button"
             onClick={() => {

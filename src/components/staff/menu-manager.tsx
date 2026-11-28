@@ -391,7 +391,7 @@ function ItemSheet({
           <div className="flex-1">
             <label className="block text-xs text-muted">
               Name
-              <input value={name} maxLength={60} onChange={(e) => setName(e.target.value)} className={`${field} h-10`} placeholder="Chicken adobo" />
+              <input value={name} maxLength={60} onChange={(e) => { setError(null); setName(e.target.value); }} className={`${field} h-10`} placeholder="Chicken adobo" />
             </label>
             <div className="mt-2 flex gap-2">
               <label className="block w-24 text-xs text-muted">
@@ -399,14 +399,14 @@ function ItemSheet({
                 <input
                   value={price}
                   inputMode="decimal"
-                  onChange={(e) => setPrice(e.target.value.replace(/[^0-9.]/g, ""))}
+                  onChange={(e) => { setError(null); setPrice(e.target.value.replace(/[^0-9.]/g, "")); }}
                   className={`${field} h-10`}
                   placeholder="85"
                 />
               </label>
               <label className="block flex-1 text-xs text-muted">
                 Category
-                <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className={`${field} h-10 px-2`}>
+                <select value={categoryId} onChange={(e) => { setError(null); setCategoryId(e.target.value); }} className={`${field} h-10 px-2`}>
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name}
@@ -422,7 +422,7 @@ function ItemSheet({
           <input
             value={description}
             maxLength={200}
-            onChange={(e) => setDescription(e.target.value)}
+            onChange={(e) => { setError(null); setDescription(e.target.value); }}
             className={`${field} h-10`}
             placeholder="With rice and egg"
           />
@@ -542,7 +542,7 @@ function CategoriesSheet({
                   autoFocus
                   value={renaming.name}
                   maxLength={40}
-                  onChange={(e) => setRenaming({ id: c.id, name: e.target.value })}
+                  onChange={(e) => { setError(null); setRenaming({ id: c.id, name: e.target.value }); }}
                   className="h-9 flex-1 rounded-lg border border-brand px-2 text-base outline-none"
                 />
                 <button type="submit" disabled={busy} className="text-sm font-medium text-brand-dark">
@@ -583,7 +583,7 @@ function CategoriesSheet({
         <input
           value={newName}
           maxLength={40}
-          onChange={(e) => setNewName(e.target.value)}
+          onChange={(e) => { setError(null); setNewName(e.target.value); }}
           placeholder="New category, like Merienda"
           className="h-11 flex-1 rounded-xl border border-line px-3 text-base outline-none focus:border-brand"
         />

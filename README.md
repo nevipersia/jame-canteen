@@ -44,6 +44,7 @@ parallel and can flag a payment problem.
    1. [`20261128000000_init.sql`](supabase/migrations/20261128000000_init.sql): schema, RLS, order functions, storage buckets, Realtime
    2. [`20261128010000_grants.sql`](supabase/migrations/20261128010000_grants.sql): table permissions (newer Supabase projects don't grant them by default)
    3. [`20261128020000_checkout.sql`](supabase/migrations/20261128020000_checkout.sql): price-change check and item order for checkout
+   4. [`20261128030000_guest_cancel.sql`](supabase/migrations/20261128030000_guest_cancel.sql): guests can't cancel an order with a payment problem
 
    Optionally run [`supabase/seed.sql`](supabase/seed.sql) for a sample menu and Tables 1–10.
 3. **Authentication → Sign In / Providers:** turn **off** "Allow new users to sign up". Only the one staff account should exist.
@@ -81,9 +82,10 @@ Open http://localhost:3000 for the guest site and http://localhost:3000/admin fo
 ### 4. Vercel
 
 1. Import the GitHub repository in Vercel.
-2. **Settings → Build and Deployment:** Framework Preset must be **Next.js**,
-   with no Output Directory override. (With "Other", Vercel serves only
-   `public/` and every page returns 404 NOT_FOUND.)
+2. [`vercel.json`](vercel.json) sets the framework to Next.js and runs the
+   server in Singapore (`sin1`), next to the Supabase project. (If the
+   framework were "Other", Vercel would serve only `public/` and every page
+   would return 404 NOT_FOUND.)
 3. **Settings → Environment Variables:** add the three variables above.
 4. Every push to `main` deploys.
 
